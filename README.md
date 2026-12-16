@@ -10,7 +10,8 @@ V-TECH Education CRM is a multi-tenant Enterprise SaaS platform designed for edu
 V-TECH_education-crm/
 ├── .github/              # CI/CD Workflows & GitHub Actions
 ├── backend/              # NestJS REST API, Prisma ORM, WebSockets & BullMQ
-├── frontend/             # Next.js 15, React 19, Tailwind CSS & shadcn/ui
+├── frontend/             # CRM Web App (Next.js 15, React 19, Tailwind CSS)
+├── crafzio-admin/        # Standalone CrafZio Platform Admin Console (Next.js 15)
 ├── database/             # Backup SQLs, Database Schemas, & Global Seeders
 ├── docs/                 # SRS, PRD, SAD, API, Database & Architecture Docs
 ├── infrastructure/       # Docker, AWS, Kubernetes, Terraform & Nginx Configs
@@ -59,7 +60,7 @@ Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind
 
 ```text
 frontend/src/
-├── app/                  # Next.js App Router (Auth, Dashboard, Lead-entry, Crafzio-admin, API)
+├── app/                  # Next.js App Router (Auth, Dashboard, Lead-entry, Modules)
 ├── components/           # Core Layout & Shared UI Primitives (ui/, layout/, common/, tables/)
 ├── modules/              # Domain-Driven Modules with encapsulated components & views
 │   ├── auth/             # Authentication & login components
@@ -70,13 +71,12 @@ frontend/src/
 │   ├── admissions/       # Admission workflow & document verification
 │   ├── students/         # Student directory, profile & lifecycle workspace
 │   ├── finance/          # Fee structure, payment receipts & billing
-│   ├── communication/    # Inbound/Outbound WhatsApp chat center
+│   ├── communication/    # WhatsApp Business API, Templates, Broadcasts, Automations & Meetings
 │   ├── reports/          # Custom reports generator & exports
 │   ├── users/            # User administration & branch management
 │   ├── permissions/      # Role-based access control & permission matrix
 │   ├── settings/         # Branch & system configuration settings
-│   ├── masters/          # Course & batch master data settings
-│   └── crafzio-admin/    # Platform administrative management workspace
+│   └── masters/          # Course, batch, fee & lead source master data settings
 ├── contexts/             # Global React Context providers
 ├── hooks/                # Custom React hooks
 ├── services/             # API Service Clients (Axios)
@@ -142,13 +142,30 @@ npm run start:dev
 ```
 Backend API will run at `http://localhost:3001` (Swagger Docs at `http://localhost:3001/api/v1/docs`).
 
-#### Frontend:
+#### Frontend (CRM App):
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Frontend Web Application will run at `http://localhost:3000`.
+CRM Web Application will run at `http://localhost:3000`.
+
+#### CrafZio Platform Admin (`crafzio-admin/`):
+```bash
+cd crafzio-admin
+npm install
+npm run dev
+```
+Platform Admin Console will run at `http://localhost:3002`.
+
+---
+
+## 🌐 Production Deployment (Hostinger VPS)
+
+* **CRM App:** `https://crm.crafzio.tech` (PM2 `vtech-crm-frontend` on port `3010`)
+* **Platform Admin:** `https://platform.crafzio.tech` (PM2 `crafzio-platform-admin` on port `3012`)
+* **Backend API:** `https://crm.crafzio.tech/api/v1` (PM2 `vtech-crm-backend` on port `3011`)
+* **Database & Queue:** PostgreSQL + Redis + Nginx Reverse Proxy + Let's Encrypt SSL (`certbot`)
 
 ---
 
