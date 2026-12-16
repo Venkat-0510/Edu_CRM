@@ -1,0 +1,274 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationName  String    @map("organization_name") @db.VarChar(255)
+  organizationCode  String    @unique @map("organization_code") @db.VarChar(30)
+  email             String?   @db.VarChar(255)
+  phone             String?   @db.VarChar(20)
+  website           String?   @db.VarChar(255)
+  address           String?   @db.Text
+  city              String?   @db.VarChar(100)
+  state             String?   @db.VarChar(100)
+  country           String?   @db.VarChar(100)
+  pincode           String?   @db.VarChar(10)
+  gstNumber         String?   @map("gst_number") @db.VarChar(50)
+  logo              String?   @db.VarChar(255)
+  timezone          String?   @db.VarChar(100)
+  status            StatusEnum @default(ACTIVE)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt         DateTime? @map("deleted_at") @db.Timestamp(6)
+  
+  branches          Branch[]
+  users             User[]
+
+  @@map("organizations")
+}
+
+model Branch {
+  id             String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId String        @map("organization_id") @db.Uuid
+  branchCode     String        @map("branch_code") @db.VarChar(30)
+  branchName     String        @map("branch_name") @db.VarChar(255)
+  email          String?       @db.VarChar(255)
+  mobile         String?       @db.VarChar(20)
+  addressLine1   String?       @map("address_line1") @db.Text
+  addressLine2   String?       @map("address_line2") @db.Text
+  city           String?       @db.VarChar(100)
+  state          String?       @db.VarChar(100)
+  country        String?       @db.VarChar(100)
+  pincode        String?       @db.VarChar(10)
+  latitude       Decimal?      @db.Decimal(10, 8)
+  longitude      Decimal?      @db.Decimal(11, 8)
+  managerName    String?       @map("manager_name") @db.VarChar(150)
+  managerMobile  String?       @map("manager_mobile") @db.VarChar(20)
+  alternateMobile String?       @map("alternate_mobile") @db.VarChar(20)
+  website         String?       @db.VarChar(255)
+  district        String?       @db.VarChar(100)
+  googleMapUrl    String?       @map("google_map_url") @db.Text
+  type            String?       @db.VarChar(50)
+  managerEmail    String?       @map("manager_email") @db.VarChar(255)
+  coursesOffered  String[]      @map("courses_offered") @db.VarChar(100)
+  workingHours    String?       @map("working_hours") @db.VarChar(100)
+  weeklyHolidays  String[]      @map("weekly_holidays") @db.VarChar(50)
+  settings        Json?         @map("settings") @db.JsonB
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt      DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt      DateTime?     @map("deleted_at") @db.Timestamp(6)
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  status         StatusEnum    @default(ACTIVE)
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_branch_org")
+  users          User[]
+  integrations   BranchIntegration[]
+  whatsappMessages WhatsAppMessage[]
+
+  @@index([organizationId], map: "idx_branch_org")
+  @@index([status], map: "idx_branch_status")
+  @@map("branches")
+}
+
+model User {
+  id                   String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId       String              @map("organization_id") @db.Uuid
+  branchId             String?             @map("branch_id") @db.Uuid
+  permissionTemplateId String?             @map("permission_template_id") @db.Uuid
+  employeeCode         String              @unique @map("employee_code") @db.VarChar(50)
+  firstName            String              @map("first_name") @db.VarChar(100)
+  lastName             String              @map("last_name") @db.VarChar(100)
+  mobile               String              @db.VarChar(20)
+  email                String              @unique @db.VarChar(255)
+  passwordHash         String              @map("password_hash") @db.VarChar(255)
+  designation          String?             @db.VarChar(100)
+  joiningDate          DateTime?           @map("joining_date") @db.Timestamp(6)
+  profilePhoto         String?             @map("profile_photo") @db.VarChar(255)
+  lastLogin            DateTime?           @map("last_login") @db.Timestamp(6)
+  customPermissions    Json?               @map("custom_permissions") @db.JsonB
+  status               StatusEnum          @default(ACTIVE)
+  createdAt            DateTime            @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt            DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt            DateTime?           @map("deleted_at") @db.Timestamp(6)
+
+  organization         Organization        @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user_org")
+  branch               Branch?             @relation(fields: [branchId], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "fk_user_branch")
+  permissionTemplate   PermissionTemplate? @relation(fields: [permissionTemplateId], references: [id], onDelete: SetNull, onUpdate: NoAction, map: "fk_user_permission_template")
+
+  sessions             UserSession[]
+  activityLogs         UserActivityLog[]
+  documents            UserDocument[]
+
+  @@index([organizationId], map: "idx_user_org")
+  @@index([branchId], map: "idx_user_branch")
+  @@index([permissionTemplateId], map: "idx_user_perm_template")
+  @@index([status], map: "idx_user_status")
+  @@map("users")
+}
+
+model UserSession {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  device    String   @db.VarChar(255)
+  ipAddress String   @map("ip_address") @db.VarChar(50)
+  location  String   @db.VarChar(100)
+  loginTime DateTime @default(now()) @map("login_time") @db.Timestamp(6)
+  isCurrent Boolean  @default(false) @map("is_current")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_session_user")
+
+  @@index([userId], map: "idx_session_user")
+  @@map("user_sessions")
+}
+
+model UserActivityLog {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  action    String   @db.VarChar(150)
+  details   String   @db.Text
+  ipAddress String   @map("ip_address") @db.VarChar(50)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_activity_user")
+
+  @@index([userId], map: "idx_activity_user")
+  @@map("user_activity_logs")
+}
+
+model UserDocument {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  title      String   @db.VarChar(255)
+  size       String   @db.VarChar(50)
+  fileType   String   @map("file_type") @db.VarChar(20)
+  fileUrl    String?  @map("file_url") @db.Text
+  uploadedAt DateTime @default(now()) @map("uploaded_at") @db.Timestamp(6)
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade, map: "fk_document_user")
+
+  @@index([userId], map: "idx_document_user")
+  @@map("user_documents")
+}
+
+model SystemModule {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String       @unique @db.VarChar(100)
+  subText     String?      @map("sub_text") @db.VarChar(255)
+  icon        String?      @db.VarChar(50)
+  isSystem    Boolean      @default(false) @map("is_system")
+  status      StatusEnum   @default(ACTIVE)
+  roleUsage   Int          @default(0) @map("role_usage")
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt   DateTime?    @map("deleted_at") @db.Timestamp(6)
+
+  permissions Permission[]
+
+  @@map("system_modules")
+}
+
+model Permission {
+  id          String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  moduleId    String       @map("module_id") @db.Uuid
+  name        String       @db.VarChar(150)
+  actionKey   String       @unique @map("action_key") @db.VarChar(150)
+  description String?      @db.Text
+  isDefault   Boolean      @default(false) @map("is_default")
+  status      StatusEnum   @default(ACTIVE)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt   DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt   DateTime?    @map("deleted_at") @db.Timestamp(6)
+
+  module      SystemModule @relation(fields: [moduleId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_permission_module")
+
+  @@index([moduleId], map: "idx_permission_module")
+  @@index([status], map: "idx_permission_status")
+  @@map("permissions")
+}
+
+model PermissionTemplate {
+  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String       @unique @db.VarChar(150)
+  description   String?      @db.Text
+  color         String?      @default("#635BFF") @db.VarChar(30)
+  status        StatusEnum   @default(ACTIVE)
+  totalModules  Int          @default(0) @map("total_modules")
+  usersAssigned Int          @default(0) @map("users_assigned")
+  createdBy     String?      @map("created_by") @db.VarChar(100)
+  modules       Json         @db.JsonB
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt     DateTime     @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+  deletedAt     DateTime?    @map("deleted_at") @db.Timestamp(6)
+
+  users         User[]
+
+  @@index([status], map: "idx_permission_template_status")
+  @@map("permission_templates")
+}
+
+enum StatusEnum {
+  ACTIVE
+  INACTIVE
+  DELETED
+}
+
+model BranchIntegration {
+  id                        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  organizationId            String    @map("organization_id") @db.Uuid
+  branchId                  String    @map("branch_id") @db.Uuid
+  provider                  String    @db.VarChar(50) // e.g. "whatsapp"
+  
+  // WhatsApp specific credentials
+  phoneNumberId             String?   @map("phone_number_id") @db.VarChar(100)
+  whatsappBusinessAccountId String?   @map("whatsapp_business_account_id") @db.VarChar(100)
+  accessToken               String?   @map("access_token") @db.Text
+  verifyToken               String?   @map("verify_token") @db.VarChar(255)
+  webhookSecret             String?   @map("webhook_secret") @db.VarChar(255)
+  appId                     String?   @map("app_id") @db.VarChar(100)
+  appSecret                 String?   @map("app_secret") @db.VarChar(255)
+  metaBusinessId            String?   @map("meta_business_id") @db.VarChar(100)
+  businessName              String?   @map("business_name") @db.VarChar(255)
+  
+  status                    String    @default("CONNECTED") @db.VarChar(30) // CONNECTED, DISCONNECTED
+  phoneNumber               String?   @map("phone_number") @db.VarChar(50)
+  graphApiVersion           String?   @default("v24.0") @map("graph_api_version") @db.VarChar(30)
+  webhookStatus             String?   @default("ACTIVE") @map("webhook_status") @db.VarChar(30)
+  tokenCreatedAt            DateTime? @map("token_created_at") @db.Timestamp(6)
+  tokenExpiry               DateTime? @map("token_expiry") @db.Timestamp(6)
+  lastApiSync               DateTime? @map("last_api_sync") @db.Timestamp(6)
+  createdAt                 DateTime  @default(now()) @map("created_at") @db.Timestamp(6)
+  updatedAt                 DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamp(6)
+
+  branch                    Branch    @relation(fields: [branchId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_branch_integration_branch")
+
+  @@unique([branchId, provider], map: "uniq_branch_provider")
+  @@index([organizationId], map: "idx_branch_integration_org")
+  @@index([branchId], map: "idx_branch_integration_branch")
+  @@map("branch_integrations")
+}
+
+model WhatsAppMessage {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  branchId        String   @map("branch_id") @db.Uuid
+  leadPhone       String   @map("lead_phone") @db.VarChar(50)
+  sender          String   @db.VarChar(20) // "LEAD" or "AGENT"
+  messageText     String   @map("message_text") @db.Text
+  messageId       String?  @map("message_id") @db.VarChar(255)
+  timestamp       DateTime @default(now()) @db.Timestamp(6)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamp(6)
+
+  branch          Branch   @relation(fields: [branchId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_whatsapp_message_branch")
+
+  @@index([branchId], map: "idx_whatsapp_message_branch")
+  @@index([leadPhone], map: "idx_whatsapp_message_phone")
+  @@map("whatsapp_messages")
+}
+
+

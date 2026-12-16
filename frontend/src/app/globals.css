@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Page & Neutral Tokens */
+    --background: 210 40% 98%; /* #F8FAFC */
+    --foreground: 222 47% 11%; /* #111827 */
+
+    --card: 0 0% 100%; /* #FFFFFF */
+    --card-foreground: 222 47% 11%; /* #111827 */
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary Brand Violet: #635BDB */
+    --primary: 244 63% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary / Violet Light: #F0EFFF */
+    --secondary: 244 100% 97%;
+    --secondary-foreground: 244 63% 40%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%; /* #64748B */
+
+    --accent: 244 100% 97%;
+    --accent-foreground: 244 63% 40%;
+
+    /* Semantic Tokens */
+    --destructive: 346.8 77.2% 49.8%; /* #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 160 84.1% 39.4%; /* #10B981 */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 37.7 92.1% 43.7%; /* #F59E0B */
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%; /* #E5E7EB */
+    --input: 220 13% 91%;  /* #E5E7EB */
+    --ring: 244 63% 61%;   /* #635BDB */
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 244 63% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 244 40% 20%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 244 40% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 346.8 77.2% 49.8%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 160 84.1% 39.4%;
+    --success-foreground: 144 100% 95%;
+
+    --warning: 37.7 92.1% 43.7%;
+    --warning-foreground: 0 0% 0%;
+
+    --border: 217.2 32.6% 22%;
+    --input: 217.2 32.6% 22%;
+    --ring: 244 63% 61%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    background-color: #F8FAFC;
+    color: #111827;
+    @apply font-sans antialiased;
+  }
+}
+
+/* Premium SaaS Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Utility Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out forwards;
+}

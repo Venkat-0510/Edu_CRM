@@ -1,0 +1,613 @@
+[
+  {
+    "id": "adm-ADM-2026-3283",
+    "admissionNo": "ADM-2026-3283",
+    "leadId": "LEAD-BULK-3283",
+    "studentName": "Aarav Sharma",
+    "fatherName": "karan",
+    "motherName": "giri",
+    "mobile": "9876543210",
+    "whatsapp": "9876543210",
+    "email": "aarav.s@example.com",
+    "gender": "Female",
+    "dob": "2005-07-07",
+    "address": "sira",
+    "city": "",
+    "state": "",
+    "pincode": "",
+    "qualification": "12th Standard / HSC",
+    "board": "",
+    "passingYear": "2025",
+    "percentage": "90",
+    "course": "BCA",
+    "specialization": "",
+    "programType": "Undergraduate (UG)",
+    "batch": "",
+    "academicYear": "",
+    "medium": "English",
+    "duration": "",
+    "joiningDate": "2026-11-23",
+    "classTiming": "",
+    "branch": "V-TECH SOLUTIONS",
+    "admissionDate": "23/11/2026",
+    "admissionType": "Regular",
+    "leadSource": "Website",
+    "status": "Completed",
+    "assignedExecutive": "Admin Staff",
+    "assignedCounselor": "",
+    "priority": "Medium",
+    "remarks": "Counseling completed. Ready for enrollment.",
+    "registrationFee": 0,
+    "admissionFee": 0,
+    "courseFee": 0,
+    "hostelFee": 0,
+    "transportFee": 0,
+    "discount": 0,
+    "scholarship": 0,
+    "totalFee": 150000,
+    "paidAmount": 25000,
+    "pendingAmount": 125000,
+    "feeStatus": "Partial",
+    "installments": [
+      {
+        "id": "inst-1",
+        "installmentNo": 1,
+        "dueDate": "2026-11-24",
+        "amount": 25000,
+        "paidAmount": 25000,
+        "pendingAmount": 0,
+        "status": "Paid"
+      },
+      {
+        "id": "inst-2",
+        "installmentNo": 2,
+        "dueDate": "2026-12-15",
+        "amount": 125000,
+        "paidAmount": 0,
+        "pendingAmount": 125000,
+        "status": "Pending"
+      }
+    ],
+    "paymentHistory": [
+      {
+        "id": "rcpt-1794231899277",
+        "receiptNo": "REC-CAN-1",
+        "date": "09/11/2026",
+        "amount": 25000,
+        "paymentMode": "UPI",
+        "collectedBy": "Finance Desk",
+        "remarks": "Fee collection entry"
+      }
+    ],
+    "documentStatus": "Uploaded",
+    "documentsChecklist": [
+      {
+        "id": "doc-1",
+        "name": "10th Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Uploaded",
+        "fileUrl": "https://vtech-crm-whatsapp-media.s3.ap-south-1.amazonaws.com/profiles/1795369109811-uucms.karnataka.gov.in_ExamGeneral_StudentPrintExamApplication.pdf",
+        "fileName": "uucms.karnataka.gov.in_ExamGeneral_StudentPrintExamApplication.pdf",
+        "uploadedAt": "2026-11-22T17:38:30.345Z",
+        "uploadStatus": "Uploaded",
+        "verificationStatus": "Pending"
+      },
+      {
+        "id": "doc-2",
+        "name": "12th / PUC Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending",
+        "uploadStatus": "Pending",
+        "verificationStatus": "Pending"
+      },
+      {
+        "id": "doc-3",
+        "name": "Transfer Certificate (TC)",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending",
+        "uploadStatus": "Pending",
+        "verificationStatus": "Pending"
+      },
+      {
+        "id": "doc-4",
+        "name": "Aadhaar Card Copy",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending",
+        "uploadStatus": "Pending",
+        "verificationStatus": "Pending"
+      }
+    ],
+    "currentStage": 7,
+    "timeline": [
+      {
+        "id": "tl-1795369110345",
+        "stage": "Documents",
+        "title": "Document Uploaded",
+        "description": "Uploaded candidate certificate: 10th Marks Card (uucms.karnataka.gov.in_ExamGeneral_StudentPrintExamApplication.pdf)",
+        "timestamp": "22/11/2026, 23:08:30",
+        "completed": true
+      }
+    ],
+    "activityLogs": [
+      {
+        "id": "act-1795369110348",
+        "user": "prem",
+        "action": "Uploaded candidate certificate: 10th Marks Card",
+        "date": "22/11/2026",
+        "time": "23:08",
+        "ipAddress": "192.168.1.15"
+      },
+      {
+        "id": "act-1794230911025",
+        "user": "Ram s",
+        "action": "Candidate completed counseling; ready for admission.",
+        "date": "09/11/2026",
+        "time": "18:58",
+        "ipAddress": "192.168.1.15"
+      }
+    ],
+    "studentId": "STD-2026-3283"
+  },
+  {
+    "id": "adm-ADM-2026-1001",
+    "admissionNo": "ADM-2026-1001",
+    "leadId": "LEAD-1001",
+    "studentName": "Kavya Ramesh",
+    "fatherName": "Ramesh Kumar",
+    "motherName": "Savitha Ramesh",
+    "mobile": "9845123999",
+    "whatsapp": "9845123999",
+    "email": "kavya.ramesh@gmail.com",
+    "gender": "Female",
+    "dob": "2003-05-18",
+    "address": "Flat 204, Green Glen Layout, Bellandur",
+    "city": "",
+    "state": "",
+    "pincode": "",
+    "qualification": "",
+    "board": "",
+    "passingYear": "",
+    "percentage": "",
+    "course": "DBMS and SQL",
+    "specialization": "",
+    "programType": "Vocational Courses",
+    "batch": "Morning Batch (10:00 AM - 12:00 PM)",
+    "academicYear": "",
+    "medium": "English",
+    "duration": "",
+    "joiningDate": "2026-11-23",
+    "classTiming": "",
+    "branch": "V-TECH SOLUTIONS",
+    "admissionDate": "23/11/2026",
+    "admissionType": "Regular",
+    "leadSource": "Website",
+    "status": "Approved",
+    "assignedExecutive": "Admin Staff",
+    "assignedCounselor": "",
+    "priority": "Medium",
+    "remarks": "Counseling completed. Candidate ready for admission enrollment.",
+    "registrationFee": 0,
+    "admissionFee": 0,
+    "courseFee": 0,
+    "hostelFee": 0,
+    "transportFee": 0,
+    "discount": 0,
+    "scholarship": 0,
+    "totalFee": 10000,
+    "paidAmount": 1000,
+    "pendingAmount": 9000,
+    "feeStatus": "Partial",
+    "installments": [
+      {
+        "id": "inst-1",
+        "installmentNo": 1,
+        "dueDate": "2026-11-24",
+        "amount": 1000,
+        "paidAmount": 1000,
+        "pendingAmount": 0,
+        "status": "Paid"
+      },
+      {
+        "id": "inst-2",
+        "installmentNo": 2,
+        "dueDate": "2026-12-15",
+        "amount": 9000,
+        "paidAmount": 0,
+        "pendingAmount": 9000,
+        "status": "Pending"
+      }
+    ],
+    "paymentHistory": [
+      {
+        "id": "rcpt-1794294261704",
+        "receiptNo": "RCP-2026-2568",
+        "date": "10 Nov 2026",
+        "amount": 1000,
+        "paymentMode": "UPI",
+        "collectedBy": "Branch Admin",
+        "remarks": "Fee collection entry"
+      }
+    ],
+    "documentStatus": "Pending",
+    "documentsChecklist": [
+      {
+        "id": "doc-1",
+        "name": "10th Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-2",
+        "name": "12th / PUC Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-3",
+        "name": "Transfer Certificate (TC)",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-4",
+        "name": "Aadhaar Card Copy",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      }
+    ],
+    "currentStage": 7,
+    "timeline": [],
+    "activityLogs": [
+      {
+        "id": "act-1794294261704",
+        "user": "Branch Admin",
+        "action": "Collected Fee ₹1,000 (Receipt: RCP-2026-2568)",
+        "date": "10 Nov 2026",
+        "time": "12:34",
+        "ipAddress": "192.168.1.15"
+      },
+      {
+        "id": "act-1794219413168",
+        "user": "Ram s",
+        "action": "Generated admission application from completed counseling",
+        "date": "09/11/2026",
+        "time": "03:46 pm",
+        "ipAddress": "192.168.1.15"
+      }
+    ],
+    "studentId": "STD-2026-1001"
+  },
+  {
+    "id": "adm-ADM-2026-1208",
+    "admissionNo": "ADM-2026-1208",
+    "leadId": "LEAD-BULK-1208",
+    "studentName": "Ananya Rao",
+    "fatherName": "aaaa",
+    "motherName": "bbbb",
+    "mobile": "9845012345",
+    "whatsapp": "9845012345",
+    "email": "ananya.rao@example.com",
+    "gender": "Female",
+    "dob": "2026-11-23",
+    "address": "near puttanjineya swamy temple",
+    "city": "",
+    "state": "",
+    "pincode": "",
+    "qualification": "12th Standard / HSC",
+    "board": "",
+    "passingYear": "2025",
+    "percentage": "70",
+    "course": "C Programming",
+    "specialization": "",
+    "programType": "",
+    "batch": "",
+    "academicYear": "",
+    "medium": "English",
+    "duration": "",
+    "joiningDate": "2026-11-23",
+    "classTiming": "",
+    "branch": "V-TECH SOLUTIONS",
+    "admissionDate": "23/11/2026",
+    "admissionType": "Regular",
+    "leadSource": "Website",
+    "status": "New",
+    "assignedExecutive": "Admin Staff",
+    "assignedCounselor": "",
+    "priority": "Medium",
+    "remarks": "Final ",
+    "registrationFee": 0,
+    "admissionFee": 0,
+    "courseFee": 0,
+    "hostelFee": 0,
+    "transportFee": 0,
+    "discount": 0,
+    "scholarship": 0,
+    "totalFee": 0,
+    "paidAmount": 0,
+    "pendingAmount": 0,
+    "feeStatus": "Pending",
+    "installments": [],
+    "paymentHistory": [],
+    "documentStatus": "Pending",
+    "documentsChecklist": [
+      {
+        "id": "doc-1",
+        "name": "10th Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-2",
+        "name": "12th / PUC Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-3",
+        "name": "Transfer Certificate (TC)",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-4",
+        "name": "Aadhaar Card Copy",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      }
+    ],
+    "currentStage": 1,
+    "timeline": [],
+    "activityLogs": [
+      {
+        "id": "act-1795425812669",
+        "user": "Ram s",
+        "action": "Generated admission application from completed counseling",
+        "date": "23/11/2026",
+        "time": "02:53 pm",
+        "ipAddress": "192.168.1.15"
+      }
+    ]
+  },
+  {
+    "id": "adm-ADM-2026-7107",
+    "admissionNo": "ADM-2026-7107",
+    "leadId": "LEAD-BULK-7107",
+    "studentName": "Rohan Deshmukh",
+    "fatherName": "mmm",
+    "motherName": "nnn",
+    "mobile": "9822334455",
+    "whatsapp": "9822334455",
+    "email": "rohan.d@example.com",
+    "gender": "Male",
+    "dob": "2005-07-07",
+    "address": "",
+    "city": "",
+    "state": "",
+    "pincode": "",
+    "qualification": "12th Standard / HSC",
+    "board": "",
+    "passingYear": "2025",
+    "percentage": "70",
+    "course": "BCA",
+    "specialization": "",
+    "programType": "Undergraduate (UG)",
+    "batch": "",
+    "academicYear": "",
+    "medium": "English",
+    "duration": "",
+    "joiningDate": "2026-11-23",
+    "classTiming": "",
+    "branch": "V-TECH SOLUTIONS",
+    "admissionDate": "23/11/2026",
+    "admissionType": "Regular",
+    "leadSource": "Referral",
+    "status": "Approved",
+    "assignedExecutive": "Admin Staff",
+    "assignedCounselor": "",
+    "priority": "Medium",
+    "remarks": "Counseling completed. Candidate ready for admission enrollment.",
+    "registrationFee": 0,
+    "admissionFee": 0,
+    "courseFee": 0,
+    "hostelFee": 0,
+    "transportFee": 0,
+    "discount": 0,
+    "scholarship": 0,
+    "totalFee": 150000,
+    "paidAmount": 0,
+    "pendingAmount": 150000,
+    "feeStatus": "Pending",
+    "installments": [
+      {
+        "id": "inst-1",
+        "installmentNo": 1,
+        "dueDate": "2026-11-24",
+        "amount": 0,
+        "paidAmount": 0,
+        "pendingAmount": 0,
+        "status": "Paid"
+      },
+      {
+        "id": "inst-2",
+        "installmentNo": 2,
+        "dueDate": "2026-12-15",
+        "amount": 150000,
+        "paidAmount": 0,
+        "pendingAmount": 150000,
+        "status": "Pending"
+      }
+    ],
+    "paymentHistory": [],
+    "documentStatus": "Pending",
+    "documentsChecklist": [
+      {
+        "id": "doc-1",
+        "name": "10th Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-2",
+        "name": "12th / PUC Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-3",
+        "name": "Transfer Certificate (TC)",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-4",
+        "name": "Aadhaar Card Copy",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      }
+    ],
+    "currentStage": 7,
+    "timeline": [],
+    "activityLogs": [
+      {
+        "id": "act-1794219413168",
+        "user": "Ram s",
+        "action": "Generated admission application from completed counseling",
+        "date": "09/11/2026",
+        "time": "03:46 pm",
+        "ipAddress": "192.168.1.15"
+      }
+    ],
+    "studentId": "STD-2026-6277"
+  },
+  {
+    "id": "adm-ADM-2026-5585",
+    "admissionNo": "ADM-2026-5585",
+    "leadId": "LEAD-BULK-5585",
+    "studentName": "Meera Nair",
+    "fatherName": "abc ",
+    "motherName": "pqr",
+    "mobile": "9123456780",
+    "whatsapp": "9123456780",
+    "email": "meera.nair@example.com",
+    "gender": "Female",
+    "dob": "2026-11-20",
+    "address": "",
+    "city": "",
+    "state": "",
+    "pincode": "",
+    "qualification": "12th Standard / HSC",
+    "board": "",
+    "passingYear": "2025",
+    "percentage": "69",
+    "course": "B.Com",
+    "specialization": "",
+    "programType": "Undergraduate (UG)",
+    "batch": "2026 - 2029",
+    "academicYear": "",
+    "medium": "English",
+    "duration": "",
+    "joiningDate": "2026-11-23",
+    "classTiming": "",
+    "branch": "V-TECH SOLUTIONS",
+    "admissionDate": "23/11/2026",
+    "admissionType": "Regular",
+    "leadSource": "Social Media",
+    "status": "Approved",
+    "assignedExecutive": "Admin Staff",
+    "assignedCounselor": "",
+    "priority": "Medium",
+    "remarks": "Imported via Bulk Upload (Sample_Student_Leads_With_10_Dummy_Leads.xlsx)",
+    "registrationFee": 0,
+    "admissionFee": 0,
+    "courseFee": 0,
+    "hostelFee": 0,
+    "transportFee": 0,
+    "discount": 0,
+    "scholarship": 0,
+    "totalFee": 200000,
+    "paidAmount": 0,
+    "pendingAmount": 200000,
+    "feeStatus": "Pending",
+    "installments": [
+      {
+        "id": "inst-1",
+        "installmentNo": 1,
+        "dueDate": "2026-11-24",
+        "amount": 0,
+        "paidAmount": 0,
+        "pendingAmount": 0,
+        "status": "Paid"
+      },
+      {
+        "id": "inst-2",
+        "installmentNo": 2,
+        "dueDate": "2026-12-15",
+        "amount": 200000,
+        "paidAmount": 0,
+        "pendingAmount": 200000,
+        "status": "Pending"
+      }
+    ],
+    "paymentHistory": [],
+    "documentStatus": "Pending",
+    "documentsChecklist": [
+      {
+        "id": "doc-1",
+        "name": "10th Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-2",
+        "name": "12th / PUC Marks Card",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-3",
+        "name": "Transfer Certificate (TC)",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      },
+      {
+        "id": "doc-4",
+        "name": "Aadhaar Card Copy",
+        "type": "PDF/Image",
+        "required": true,
+        "status": "Pending"
+      }
+    ],
+    "currentStage": 8,
+    "timeline": [],
+    "activityLogs": [
+      {
+        "id": "act-1794219413168",
+        "user": "Ram s",
+        "action": "Generated admission application from completed counseling",
+        "date": "09/11/2026",
+        "time": "03:46 pm",
+        "ipAddress": "192.168.1.15"
+      }
+    ],
+    "studentId": "STD-2026-5585"
+  }
+]
